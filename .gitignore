@@ -1,0 +1,24 @@
+﻿__pycache__/
+*.py[cod]
+*.pyo
+*.log
+.venv/
+venv/
+env/
+build/
+dist/
+release-staging/
+*.spec
+.pytest_cache/
+.coverage
+htmlcov/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+SecretSantaOrganizer_v1.0.0_Windows.zip
+
+# Local source backups
+*.backup
+*.preicon.backup
+*.pre_multisize_backup
