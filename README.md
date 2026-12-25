@@ -2,7 +2,7 @@
 
 A Windows desktop app for distributing participants' gift-preference documents without displaying the draw mapping in the application.
 
-## Version 1.0.0
+## Version 1.0.1
 - Import `.txt`, `.md` (converted to readable plain text), `.docx`, `.pdf`, `.rtf`, and `.odt` (OpenDocument Text) files.
 - Participant names default to the input filename and can be edited in the Participants tab.
 - Configure one-way or mutual exclusions.
@@ -24,9 +24,23 @@ python -m src.main
 
 ## Build a Windows app folder
 ```powershell
-pyinstaller --noconfirm --clean --windowed --onedir --name SecretSantaOrganizer --icon "assets\santa_snake_icon.ico" --add-data "assets;assets" --paths . --collect-all docx --collect-all pypdf --collect-all striprtf src/main.py
+$site = python -c "import site; print(site.getusersitepackages())"
+if (!(Test-Path $site)) { throw "Python user site-packages directory not found." }
+
+python -m PyInstaller --noconfirm --clean --windowed --onedir `
+    --name SecretSantaOrganizer `
+    --icon "assets\santa_snake_icon.ico" `
+    --add-data "assets;assets" `
+    --paths "." `
+    --paths "$site" `
+    --collect-all docx `
+    --collect-all pypdf `
+    --collect-all striprtf `
+    src/main.py
+
+if ($LASTEXITCODE -ne 0) { throw "PyInstaller build failed." }
 ```
-The distributable folder is `dist\SecretSantaOrganizer`. Test it on a clean Windows account before publishing a GitHub Release. This source package is version 1.0.0. In-app GitHub update installation is not included in this build yet; do not treat this ZIP as an auto-updater-enabled release.
+The distributable folder is `dist\SecretSantaOrganizer`. Test it on a clean Windows account before publishing a GitHub Release. This source package is version 1.0.1. In-app GitHub update installation is not included in this build yet; do not treat this ZIP as an auto-updater-enabled release.
 
 ## Diagnostics and privacy
 The diagnostic log and draw-history state are under `%LOCALAPPDATA%\SecretSantaOrganizer`. The log contains technical status/counts only. The state contains a local secret key and keyed fingerprints of used draws, not assignments. Deleting this state resets repeat-draw protection.
